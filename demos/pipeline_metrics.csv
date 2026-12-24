@@ -1,0 +1,7 @@
+sample_id,split,method,status,failure_reason,role,reference,mask,active_samples,sisdr_db,sisdri_vs_M3_db,scope
+mvp_0008,val,M3_reference,SUCCESS,,input_baseline,target_image_M3,active_mask,79200,-4.784831496301203,0.0,smoke_only_not_performance_evidence
+mvp_0008,val,DAS_Oracle_DOA,SUCCESS,,diagnostic_only_not_deployable,target_image_M3,active_mask,79200,-4.208392176720624,0.5764393195805795,smoke_only_not_performance_evidence
+mvp_0008,val,DAS_GCC_DOA,SUCCESS,,gcc_estimated,target_image_M3,active_mask,79200,-5.77906031148688,-0.9942288151856769,smoke_only_not_performance_evidence
+mvp_0008,val,MVDR_Oracle_DOA_Practical_Covariance,SUCCESS,,diagnostic_only_not_deployable,target_image_M3,active_mask,79200,-3.4278500324514267,1.3569814638497766,smoke_only_not_performance_evidence
+mvp_0008,val,MVDR_GCC_DOA_Practical_Covariance,SUCCESS,,gcc_estimated,target_image_M3,active_mask,79200,-8.438240932410991,-3.653409436109788,smoke_only_not_performance_evidence
+mvp_0008,val,CRN_M3,SUCCESS,,offline_single_channel_M3,target_image_M3,active_mask,79200,3.7899628266104095,8.574794322911613,smoke_only_not_performance_evidence

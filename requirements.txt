@@ -1,0 +1,8 @@
+# Observed Python 3.13.9 with the Chapter 6 runtime. PyTorch wheel uses CUDA 12.6.
+numpy==2.3.5
+scipy==1.16.3
+soundfile==0.14.0
+matplotlib==3.10.6
+PyYAML==6.0.3
+pytest==8.4.2
+torch==2.9.1+cu126

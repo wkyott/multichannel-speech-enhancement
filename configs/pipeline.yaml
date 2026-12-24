@@ -1,0 +1,126 @@
+project:
+  name: multichannel_speech_enhancement
+  root: ..
+  seed: 20261214
+  sample_rate: 16000
+  num_mics: 6
+  waveform_layout: time_major
+  angle_convention: from_plus_y_toward_plus_x
+paths:
+  chapter1_stft: local/Chapter1_Code
+  chapter3_data: local/Chapter3_Code/data/processed
+  chapter4_code: local/Chapter4_Code
+  chapter5_code: local/Chapter5_Code
+  chapter5_config: local/Chapter5_Code/configs/beamforming_config_frozen.yaml
+  chapter6_code: local/Chapter6_Code
+  chapter6_checkpoint: local/Chapter6_Code/outputs/best.pt
+  chapter6_feature_stats: local/Chapter6_Code/outputs/feature_stats.json
+  chapter6_freeze_record: local/Chapter6_Code/outputs/freeze.json
+  output_root: outputs
+  chapter2_rir: local/Chapter2_Code/outputs/chapter2
+  chapter3_config: local/Chapter3_Code/configs/dataset_config.yaml
+  chapter3_loader: local/Chapter3_Code/src/data/rir_loader.py
+  chapter4_config: local/Chapter4_Code/configs/doa_config.yaml
+  chapter6_config: local/Chapter6_Code/configs/crn_config.yaml
+  chapter7_audit: local/Chapter7_Code/manifests/chapter7_audit_manifest.json
+run:
+  mode: smoke
+  split: val
+  sample_id: mvp_0008
+  max_samples: 1
+  device: auto
+data:
+  manifest: manifest.csv
+  mixture_key: mixture
+  target_key: target_image
+  noise_key: total_noise
+  active_mask_key: active_mask
+  metadata_suffix: .json
+  expected_sample_shape: '[T,6]'
+  expected_global_delay_samples: 40
+  do_not_trim_common_delay: true
+  do_not_channel_normalize: true
+doa:
+  implementation: chapter4_estimate
+  source: mixture_only
+  band_hz:
+  - 300
+  - 6800
+  preserve_invalid_reason: true
+  invalid_gcc_branch: SKIP
+  oracle_angle_deg: 0.0
+  oracle_label: diagnostic_only_not_deployable
+beamforming:
+  implementation: chapter5_core
+  output_convention: y=w^H x
+  das_normalization: a_over_M
+  processing_band_hz:
+  - 300
+  - 6800
+  outside_band: M3_passthrough
+  practical_covariance:
+    source: mixture_only
+    low_energy_quantile: 0.2
+    min_frames: 20
+    fallback_to_all_frames: true
+  diagonal_loading_ratio: 0.1
+  methods:
+  - DAS_Oracle_DOA
+  - DAS_GCC_DOA
+  - MVDR_Oracle_DOA_Practical_Covariance
+  - MVDR_GCC_DOA_Practical_Covariance
+crn:
+  enabled: true
+  implementation: chapter6_frozen
+  input_channel_name: M3
+  input_channel_index_zero_based: 2
+  input_source: mixture_M3
+  target_reference: target_image_M3
+  checkpoint_epoch: 38
+  checkpoint_sha256_from_freeze_record: true
+  feature_stats_from_checkpoint: true
+  reuse_chapter1_stft: true
+  inference_mode: true
+  no_grad: true
+  do_not_train: true
+  do_not_modify_checkpoint: true
+  do_not_feed_mvdr_output: true
+  output_method_name: CRN_M3
+evaluation:
+  enabled: true
+  smoke_only: true
+  active_mask_source: target_derived_offline_only
+  active_mask_is_model_input: false
+  sisdr_convention: chapter6_mask_first_no_mean_centering
+  epsilon: 1.0e-12
+  compute:
+  - SI_SDR
+  - SI_SDRi_vs_M3
+  do_not_append_to_chapter7_test_tables: true
+  do_not_use_for_hyperparameter_selection: true
+outputs:
+  save_float_wav: true
+  save_listening_copy: true
+  common_gain_per_sample_triplet: true
+  save_stage_json: true
+  save_stage_log_jsonl: true
+  save_pipeline_summary: true
+  save_metrics_csv: true
+  save_environment_json: true
+  save_hash_manifest: true
+logging:
+  level: INFO
+  format: jsonl
+  include_elapsed_seconds: true
+  include_input_output_shapes: true
+  include_exception_traceback: true
+tests:
+  unit_tests: true
+  smoke_test: true
+  repeatability_tolerance: 1.0e-05
+  test_split_for_smoke: false
+  preserve_previous_chapters: true
+integrity:
+  chapter4_config: a60ece49b9528040b783827643f026addf0ebb2732183c7afbaa6fbfa43e6a9f
+  chapter5_config: b1135fd7d53804740ebe62e89c392432859742a9828c8583c5f35892de80374a
+  chapter7_audit: 5c996f3b86661802acea50a1b313bd920a875aacd42c2604efb7d9351cb749a7

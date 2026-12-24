@@ -1,0 +1,24 @@
+{
+  "speaker_counts": {
+    "train": 32,
+    "val": 4,
+    "test": 4
+  },
+  "split_counts": {
+    "train": 240,
+    "val": 30,
+    "test": 30
+  },
+  "fs": 16000,
+  "fft": 512,
+  "hop": 128,
+  "spacing": 0.025,
+  "channels": 6,
+  "angles": [
+    0,
+    50
+  ],
+  "quantile": 0.2,
+  "min_frames": 20,
+  "loading": 0.1
+}

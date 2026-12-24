@@ -1,0 +1,7 @@
+local/
+outputs/
+build/
+__pycache__/
+*.pt
+*.wav
+*.npz

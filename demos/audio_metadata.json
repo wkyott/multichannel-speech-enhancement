@@ -1,0 +1,65 @@
+{
+  "sample_id": "mvp_0008",
+  "common_gain": 1.0,
+  "master_subtype": "FLOAT",
+  "listening_subtype": "PCM_16",
+  "reference_only": "target_image_M3",
+  "files": {
+    "M3_reference": {
+      "master": "float/mvp_0008_M3_reference.wav",
+      "listening": "listening/mvp_0008_M3_reference.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.5114755034446716
+    },
+    "DAS_Oracle_DOA": {
+      "master": "float/mvp_0008_DAS_Oracle_DOA.wav",
+      "listening": "listening/mvp_0008_DAS_Oracle_DOA.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.4657602310180664
+    },
+    "DAS_GCC_DOA": {
+      "master": "float/mvp_0008_DAS_GCC_DOA.wav",
+      "listening": "listening/mvp_0008_DAS_GCC_DOA.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.47741782665252686
+    },
+    "MVDR_Oracle_DOA_Practical_Covariance": {
+      "master": "float/mvp_0008_MVDR_Oracle_DOA_Practical.wav",
+      "listening": "listening/mvp_0008_MVDR_Oracle_DOA_Practical.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.4372453987598419
+    },
+    "MVDR_GCC_DOA_Practical_Covariance": {
+      "master": "float/mvp_0008_MVDR_GCC_DOA_Practical.wav",
+      "listening": "listening/mvp_0008_MVDR_GCC_DOA_Practical.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.4097559154033661
+    },
+    "CRN_M3": {
+      "master": "float/mvp_0008_CRN_M3.wav",
+      "listening": "listening/mvp_0008_CRN_M3.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.37366917729377747
+    },
+    "target_image_M3": {
+      "master": "float/mvp_0008_target_image_M3.wav",
+      "listening": "listening/mvp_0008_target_image_M3.wav",
+      "frames": 101113,
+      "sample_rate": 16000,
+      "channels": 1,
+      "peak": 0.31127750873565674
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "d7788b039cb110d035aa91940bcc746c4cc9312a2ca2bbdf7a7d15d8cd09b11b",
+  "config_sha256": "e9cd1b1513dcd88cb16df3da5527c1217f71cf94aa0a81f76754dd3d1b268b8d",
+  "evaluation_sha256": "6ad42e27a7fa82d4e89c0425244b2a53903099c5155b744bfbc314edcf52cd9c",
+  "feature_stats_sha256": "2fc5e408fa81bfe75b40644adcc04ac26a4465e83a2ffab665210dde72c8fdd2",
+  "epoch": 38,
+  "val_loss": 0.15215010369817417,
+  "selection": "lowest full-utterance validation normalized logmag L1",
+  "seed": 20261212,
+  "test_evaluations_before_freeze": 0
+}
